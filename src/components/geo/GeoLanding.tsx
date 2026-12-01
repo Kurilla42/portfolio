@@ -23,10 +23,10 @@ export function GeoLanding({ segment }: { segment: Segment }) {
     <div className="geo-opening-scene">
       <GeoHeroBackground />
       <div className="geo-opening">
-      <header className="geo-header geo-wrap"><a className="geo-brand" href="/">Антон Колесников<span>Исследования AI-видимости</span></a><a className="geo-header-contact" href="#contact" data-select-product="full">Обсудить аудит <span aria-hidden="true">↗</span></a></header>
+      <header className="geo-header geo-wrap"><a className="geo-brand" href="/">Антон Колесников<span>Исследования AI-видимости</span></a><a className="geo-header-contact" href="#contact" data-select-product="full" data-geo-form-placement="header">Обсудить аудит <span aria-hidden="true">↗</span></a></header>
       <section className="geo-hero geo-wrap" aria-labelledby="geo-heading">
         <div className="geo-hero-heading"><p className="geo-eyebrow">{agency ? 'Для SEO- и digital-агентств' : 'GEO-аудит для бизнеса'}</p><h1 id="geo-heading">{agency ? <>GEO-аудит под<br className="geo-desktop-break" /> вашим брендом</> : <>Что нейросети<br className="geo-desktop-break" /> говорят о вашей<br className="geo-desktop-break" /> компании</>}</h1></div>
-        <div className="geo-hero-offer"><p className="geo-intro">{agency ? 'Проверю AI-видимость компании вашего клиента. Вы получите отчёт, исходные ответы и план работ; оформление под ваше агентство согласуем до передачи.' : 'Проверю упоминания, факты и источники в 8 каналах. Вы получите отчёт с исходными ответами, проверку сайта и план работ.'}</p><div className="geo-hero-actions"><p className="geo-hero-price"><strong>{agency ? '20 000' : '25 000'} ₽</strong>{agency && <span>за проект клиента</span>}<span>3 рабочих дня</span></p><CTA agency={agency} hero /><p className="geo-condition">{agency ? 'После согласования карты запросов и условий заказа.' : 'После аванса и согласования карты запросов.'} Контрольный замер через месяц включён.</p><a className="geo-secondary" href={agency ? '#sample' : '#proof'}>{agency ? 'Посмотреть пример' : 'Посмотреть пример отчёта'} <span aria-hidden="true">↓</span></a></div></div>
+        <div className="geo-hero-offer"><p className="geo-intro">{agency ? 'Проверю AI-видимость компании вашего клиента. Вы получите отчёт, исходные ответы и план работ; оформление под ваше агентство согласуем до передачи.' : 'Проверю упоминания, факты и источники в 8 каналах. Вы получите отчёт с исходными ответами, проверку сайта и план работ.'}</p><div className="geo-hero-actions"><p className="geo-hero-price"><strong>{agency ? '20 000' : '25 000'} ₽</strong>{agency && <span>за проект клиента</span>}<span>3 рабочих дня</span></p><CTA agency={agency} placement="hero" /><p className="geo-condition">{agency ? 'После согласования карты запросов и условий заказа.' : 'После аванса и согласования карты запросов.'} Контрольный замер через месяц включён.</p><a className="geo-secondary" href={agency ? '#sample' : '#proof'}>{agency ? 'Посмотреть пример' : 'Посмотреть пример отчёта'} <span aria-hidden="true">↓</span></a></div></div>
         <GeoServiceMarks />
       </section>
       </div>
@@ -36,7 +36,7 @@ export function GeoLanding({ segment }: { segment: Segment }) {
     {agency && <Sample agency />}
     <Process agency={agency} />
     <Pricing agency={agency} />
-    <section id="mini" className="geo-section geo-wrap geo-mini"><div className="geo-mini-heading"><p className="geo-eyebrow">Необязательный первый шаг</p><h2>Нужен первый пример по {agency ? 'компании клиента' : 'вашей компании'}?</h2></div><img className="geo-mini-art" src="/geo/mini-ornament.png" alt="" width="212" height="333" loading="lazy" /><div className="geo-mini-copy"><p>Бесплатный мини-срез: 5 разных вопросов покупателей без названия компании и один повтор первого вопроса. Один согласованный интерфейс Яндекса, до 6 ответов с датой, упоминаниями и ссылками.</p><p>Срок — один рабочий день после получения данных и согласования задачи. Сначала уточним задачу и доступность слота.</p><p className="geo-note">Мини не обязателен перед полным аудитом и не заменяет его. Один повтор не даёт статистической оценки устойчивости. Отсутствие генеративного ответа — отсутствие данных.</p><a className="geo-button geo-button-outline" href="#contact" data-select-product="mini">Запросить бесплатный мини-срез<span aria-hidden="true">↗</span></a></div></section>
+    <section id="mini" className="geo-section geo-wrap geo-mini"><div className="geo-mini-heading"><p className="geo-eyebrow">Необязательный первый шаг</p><h2>Нужен первый пример по {agency ? 'компании клиента' : 'вашей компании'}?</h2></div><img className="geo-mini-art" src="/geo/mini-ornament.png" alt="" width="212" height="333" loading="lazy" /><div className="geo-mini-copy"><p>Бесплатный мини-срез: 5 разных вопросов покупателей без названия компании и один повтор первого вопроса. Один согласованный интерфейс Яндекса, до 6 ответов с датой, упоминаниями и ссылками.</p><p>Срок — один рабочий день после получения данных и согласования задачи. Сначала уточним задачу и доступность слота.</p><p className="geo-note">Мини не обязателен перед полным аудитом и не заменяет его. Один повтор не даёт статистической оценки устойчивости. Отсутствие генеративного ответа — отсутствие данных.</p><a className="geo-button geo-button-outline" href="#contact" data-select-product="mini" data-geo-form-placement="mini">Запросить бесплатный мини-срез<span aria-hidden="true">↗</span></a></div></section>
     <section id="faq" className="geo-section geo-wrap geo-faq-section"><div className="geo-faq-heading"><p className="geo-eyebrow">До начала работы</p><h2>Частые{' '}<br />вопросы</h2></div><div className="geo-faq">{(agency ? agencyFaq : commonFaq).map(([q, a], i) => <details key={q}><summary><span className="geo-faq-number">/{String(i + 1).padStart(2, '0')}</span><span>{q}</span><span className="geo-faq-sign" aria-hidden="true">+</span></summary><p className="geo-details">{a}</p></details>)}</div></section>
     <section id="contact" className="geo-section geo-wrap geo-contact">
       <div className="geo-contact-frame">
@@ -53,7 +53,11 @@ export function GeoLanding({ segment }: { segment: Segment }) {
   </main>;
 }
 
-function CTA({ agency, hero = false }: { agency: boolean; hero?: boolean }) { return <a className="geo-button" href="#contact" data-geo-action={hero ? 'hero-cta' : undefined} data-product="full" data-select-product="full">{agency ? 'Обсудить аудит клиента' : 'Обсудить полный аудит'}<span aria-hidden="true">↗</span></a>; }
+function CTA({ agency, placement }: { agency: boolean; placement: 'hero' | 'packages' }) {
+  return <a className="geo-button" href="#contact" data-geo-action={placement === 'hero' ? 'hero-cta' : undefined} data-product="full" data-select-product="full" data-geo-form-placement={placement}>
+    {agency ? 'Обсудить аудит клиента' : 'Обсудить полный аудит'}<span aria-hidden="true">↗</span>
+  </a>;
+}
 
 function Method() { return <details><summary>Как устроен замер</summary><div className="geo-details"><p className="geo-formula">60 × 5 × 2 + 60 × 3 = 780</p><p>60 согласованных запросов, а не 780 уникальных вопросов. Без веб-поиска: Алиса, GigaChat, DeepSeek, ChatGPT, Gemini. Два прогона по 60 запросов — 600 ответов.</p><p>С веб-поиском: Алиса с поиском, Яндекс Нейро, ChatGPT с поиском. По 60 запросов — 180 ответов.</p><p>Упор — пользовательские интерфейсы. Канал, режим веб-поиска, способ получения (UI или API) и дата отмечаются отдельно. API служит дополнительной базой; эквивалентность экрану покупателя не предполагается. Сбой, отказ и отсутствие ответа фиксируются отдельно.</p><p>В анализ входят упоминания, конкуренты, сценарии, цитаты, факты, источники ИИ-поиска и спрос Wordstat. Wordstat не измеряет обращения к нейросетям. Формат отчёта и исходных файлов согласуем при заказе.</p></div></details>; }
 
@@ -70,7 +74,30 @@ function Process({ agency }: { agency: boolean }) {
   </section>;
 }
 
-function Pricing({ agency }: { agency: boolean }) { return <section id={agency ? 'price' : 'packages'} className="geo-section geo-wrap geo-pricing"><div className="geo-pricing-heading"><p className="geo-eyebrow">Один проект · Полное исследование</p><h2>Полный{' '}<br />GEO-аудит</h2></div><div className="geo-price-layout"><div className="geo-price-summary"><div className="geo-price-marker" data-geo-section="pricing"><p className="geo-price">{agency ? '20 000' : '25 000'}<span> ₽</span></p><p className="geo-price-time">{agency ? 'За проект клиента · ' : ''}3 рабочих дня</p></div><p className="geo-condition">{agency ? 'После согласования карты запросов и условий заказа.' : 'После аванса и согласования карты запросов.'}</p><p className="geo-note">Оплату, документы и формат файлов согласуем при заказе. Внедрение оплачивается отдельно.</p></div><div className="geo-price-included"><p className="geo-eyebrow">Что включено</p><ul><li>60 запросов, 8 каналов — 780 ответов</li><li>Упоминания, конкуренты, факты, источники и спрос</li><li>Проверка сайта по 13 пунктам</li><li>Отчёт, исходные ответы и план с приоритетами</li><li>Контрольный замер через месяц</li></ul>{agency && <p className="geo-note">До передачи согласуем подпись и оформление под ваше агентство. Отношения с клиентом остаются у вас.</p>}<CTA agency={agency} /></div></div></section>; }
+function Pricing({ agency }: { agency: boolean }) {
+  return <section id={agency ? 'price' : 'packages'} className="geo-section geo-wrap geo-pricing">
+    <div className="geo-pricing-heading"><p className="geo-eyebrow">Один проект · Полное исследование</p><h2>Полный{' '}<br />GEO-аудит</h2></div>
+    <div className="geo-price-layout">
+      <div className="geo-price-summary">
+        <div className="geo-price-marker" data-geo-section="pricing">
+          <p className="geo-price">{agency ? '20 000' : '25 000'}<span> ₽</span></p>
+          <p className="geo-price-time">{agency ? 'За проект клиента · ' : ''}3 рабочих дня</p>
+        </div>
+        <p className="geo-condition">{agency ? 'После согласования карты запросов и условий заказа.' : 'После аванса и согласования карты запросов.'}</p>
+        <p className="geo-note">Оплату, документы и формат файлов согласуем при заказе. Внедрение оплачивается отдельно.</p>
+        {!agency && <p className="geo-note geo-price-example">При аудите каталога «Четыре глаза» названия телескопов и цены были в исходном HTML страницы.{' '}
+          <a href={reportUrl} data-geo-action="sample-open" target="_blank" rel="noopener noreferrer">Посмотреть пример отчёта</a>
+        </p>}
+      </div>
+      <div className="geo-price-included">
+        <p className="geo-eyebrow">Что включено</p>
+        <ul><li>60 запросов, 8 каналов — 780 ответов</li><li>Упоминания, конкуренты, факты, источники и спрос</li><li>Проверка сайта по 13 пунктам</li><li>Отчёт, исходные ответы и план с приоритетами</li><li>Контрольный замер через месяц</li></ul>
+        {agency && <p className="geo-note">До передачи согласуем подпись и оформление под ваше агентство. Отношения с клиентом остаются у вас.</p>}
+        <CTA agency={agency} placement="packages" />
+      </div>
+    </div>
+  </section>;
+}
 
 function Included({ agency }: { agency: boolean }) {
   return <section id={agency ? 'scope' : 'channels'} className="geo-section geo-wrap geo-included">
