@@ -7,7 +7,8 @@ test('form openings use one goal with only allowed context parameters', () => {
   const ym = (...args) => calls.push(args);
   for (const [segment, product, placement] of [
     ['business', 'full', 'header'], ['business', 'full', 'hero'],
-    ['business', 'full', 'packages'], ['agency', 'mini', 'mini'],
+    ['business', 'full', 'proof'], ['business', 'full', 'packages'],
+    ['agency', 'mini', 'mini'],
   ]) {
     assert.equal(formOpened(segment, product, placement, ym), true);
     assert.deepEqual(calls.pop(), [COUNTER_ID, 'reachGoal', 'geo_form_open', { segment, product, placement }]);

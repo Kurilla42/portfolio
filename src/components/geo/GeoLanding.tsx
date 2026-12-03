@@ -53,7 +53,7 @@ export function GeoLanding({ segment }: { segment: Segment }) {
   </main>;
 }
 
-function CTA({ agency, placement }: { agency: boolean; placement: 'hero' | 'packages' }) {
+function CTA({ agency, placement }: { agency: boolean; placement: 'hero' | 'proof' | 'packages' }) {
   return <a className="geo-button" href="#contact" data-geo-action={placement === 'hero' ? 'hero-cta' : undefined} data-product="full" data-select-product="full" data-geo-form-placement={placement}>
     {agency ? 'Обсудить аудит клиента' : 'Обсудить полный аудит'}<span aria-hidden="true">↗</span>
   </a>;
@@ -63,7 +63,15 @@ function Method() { return <details><summary>Как устроен замер</s
 
 function Sample({ agency }: { agency: boolean }) { return <section id={agency ? 'sample' : 'proof'} className="geo-section geo-wrap geo-sample"><p className="geo-eyebrow">Реальный отчёт · 04–06.09.2026</p>
   <div className="geo-proof-layout"><div className="geo-proof-main"><h2>{agency ? <>Пример исследования.{' '}<br />Основа для вашего отчёта.</> : <>От ответа нейросети{' '}<br />к конкретной задаче</>}</h2><div className="geo-proof-fragment"><p className="geo-proof-label">Из отчёта · «Четыре глаза»</p><blockquote>«…предоставляющих широкий ассортимент товаров для зрения: очки, контактные линзы, аксессуары, средства ухода за глазами и многое другое».</blockquote><p className="geo-proof-source">GigaChat · без веб-поиска · API{' '}<br />Замер 4–6 сентября 2026</p></div></div><div className="geo-proof-comment"><div><span className="geo-eyebrow">Вопрос</span><p>«Сеть магазинов оптических приборов „Четыре глаза“ — чем известна и где её магазины».</p></div><div><span className="geo-eyebrow">Находка</span><p>Модель описывает продавца очков и контактных линз. Компания продаёт телескопы, микроскопы и бинокли.</p></div><div><span className="geo-eyebrow">Задача</span><p>Согласовать описание деятельности на сайте и в карточках организации.</p></div></div></div>
-  <div className="geo-sample-bottom"><div><a className="geo-button" href={reportUrl} data-geo-action="sample-open" target="_blank" rel="noopener noreferrer">Открыть пример отчёта<span aria-hidden="true">↗</span></a><div className="geo-sample-links"><a href="https://docs.google.com/document/d/1euO65CVTrjJ5o5jRDH0iHELskWgjtCO-/preview" data-geo-action="sample-open" target="_blank" rel="noopener noreferrer">Срез · 15.09.2026 ↗</a><a href="https://docs.google.com/document/d/1ScYt_qvpMN-hVr-6dy7hNo3cy05OLvmt/preview" data-geo-action="sample-open" target="_blank" rel="noopener noreferrer">Срез · 24–25.09.2026 ↗</a></div></div><div className="geo-note"><p>Исторический пример: пять моделей без веб-поиска по API, источники Perplexity Sonar, проверка сайта по 13 пунктам. Состав отличается от нынешнего полного аудита и мини 5 + 1. Документы содержат названия компаний.</p>{agency && <p>Это пример исследования с именем исполнителя. Подпись и оформление под агентство согласуем до передачи; проверю содержимое, свойства файлов и приложения.</p>}</div></div></section>; }
+  <div className="geo-sample-bottom">
+    <div>
+      <a className="geo-button" href={reportUrl} data-geo-action="sample-open" target="_blank" rel="noopener noreferrer">Открыть пример отчёта<span aria-hidden="true">↗</span></a>
+      <div className="geo-sample-links"><a href="https://docs.google.com/document/d/1euO65CVTrjJ5o5jRDH0iHELskWgjtCO-/preview" data-geo-action="sample-open" target="_blank" rel="noopener noreferrer">Срез · 15.09.2026 ↗</a><a href="https://docs.google.com/document/d/1ScYt_qvpMN-hVr-6dy7hNo3cy05OLvmt/preview" data-geo-action="sample-open" target="_blank" rel="noopener noreferrer">Срез · 24–25.09.2026 ↗</a></div>
+      {!agency && <CTA agency={false} placement="proof" />}
+    </div>
+    <div className="geo-note"><p>Исторический пример: пять моделей без веб-поиска по API, источники Perplexity Sonar, проверка сайта по 13 пунктам. Состав отличается от нынешнего полного аудита и мини 5 + 1. Документы содержат названия компаний.</p>{agency && <p>Это пример исследования с именем исполнителя. Подпись и оформление под агентство согласуем до передачи; проверю содержимое, свойства файлов и приложения.</p>}</div>
+  </div>
+</section>; }
 
 function Process({ agency }: { agency: boolean }) {
   const process = agency ? [['Проект клиента', 'Сайт компании клиента, контакт и конкретная задача.'], ['Карта и оформление', 'Согласуем компанию, регион, 60 запросов, подпись, оформление и условия заказа.'], ['Замер и выдача', 'Три рабочих дня после согласования карты и условий заказа. Отчёт, исходные ответы и план работ.'], ['Контроль', 'Через месяц повторяем согласованный замер и показываем наблюдаемые различия.']] : steps;
