@@ -1,7 +1,7 @@
 export const COUNTER_ID = 109643428;
 const segments = new Set(['business', 'agency']);
 const products = new Set(['full', 'mini']);
-const formPlacements = new Set(['header', 'hero', 'packages', 'mini']);
+const formPlacements = new Set(['header', 'hero', 'proof', 'packages', 'mini']);
 const eventNames = new Set(['hero_cta','pricing_view','sample_open','form_start','form_submit_attempt','form_error','lead_success','telegram_click','phone_click','email_click']);
 const receipts = new Set();
 
