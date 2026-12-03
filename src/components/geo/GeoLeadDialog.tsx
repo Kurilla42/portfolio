@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { formOpened } from '@/lib/geo-analytics.mjs';
 import { GeoLeadForm, type GeoProduct } from './GeoLeadForm';
 import type { Segment } from './geo-content';
 import './geo-lead-dialog.css';
@@ -43,6 +44,7 @@ export function GeoLeadDialog({ segment, enabled, privacyUrl }: { segment: Segme
           document.dispatchEvent(new CustomEvent('geo-dialog-change', { detail: { open: false } }));
         };
         dialog.showModal();
+        if (dialog.open) formOpened(segment, product, link.dataset.geoFormPlacement);
       }
       focusFrame = requestAnimationFrame(() => {
         dialog.scrollTop = 0;
@@ -79,7 +81,7 @@ export function GeoLeadDialog({ segment, enabled, privacyUrl }: { segment: Segme
       if (dialog.open) dialog.close();
       unlock();
     };
-  }, []);
+  }, [segment]);
 
   return <dialog ref={dialogRef} className="geo-lead-dialog" aria-labelledby={`geo-dialog-title-${segment}`} data-lenis-prevent>
     <div className="geo-dialog-top"><p className="geo-eyebrow">Следующий шаг</p><button type="button" className="geo-dialog-close" aria-label="Закрыть форму" onClick={() => dialogRef.current?.close()}><span aria-hidden="true">×</span></button></div>

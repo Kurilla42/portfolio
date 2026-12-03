@@ -38,3 +38,38 @@ test('goals contain only counter and fixed event; accepted receipt is deduplicat
   assert.deepEqual(calls,[[109643428,'reachGoal','dayclear_telegram_click'],[109643428,'reachGoal','dayclear_lead_accepted']]);
   assert.equal(dayclearGoal('dayclear_sample_open',()=>{throw Error('blocked');}),false);
 });
+test('approved referral and search labels reach the email with only allowed data', () => {
+  const cases = [
+    {utm_source:'agency_brief',utm_medium:'referral',utm_campaign:'dayclear_setup'},
+    {utm_source:'yandex',utm_medium:'cpc',utm_campaign:'dayclear_search_20261203',utm_content:'agency_123'},
+    {utm_source:'yandex',utm_medium:'cpc',utm_campaign:'dayclear_search_20261203',utm_content:'direct_metrika_456'},
+    {utm_source:'yandex',utm_medium:'cpc',utm_campaign:'dayclear_search_20261203'},
+  ];
+  for (const tags of cases) {
+    const input={...tags,utm_term:'PRIVATE_TERM',yclid:'PRIVATE_CLICK'};
+    assert.deepEqual(captureDayclearAttribution({search:'?'+new URLSearchParams(input),storage:null}),tags);
+    const now=Date.now();
+    const lead=validateDayclearLead({contact:'qa@example.invalid',consent:true,policy_version:PRIVACY_VERSION,attempt_started_at:now,attribution:input},now);
+    assert.deepEqual(lead.attribution,tags);
+    const text=emailForDayclearLead(lead,'local-test','test@example.invalid').text;
+    const parsed=Object.fromEntries([...text.matchAll(/^(utm_source|utm_medium|utm_campaign|utm_content|utm_term|client_id|yclid|match_type|phrase_id|region_id): (.{1,500})$/gm)].map(m=>[m[1],m[2]]));
+    assert.deepEqual(parsed,tags);
+    assert.doesNotMatch(text,/PRIVATE_TERM|PRIVATE_CLICK/);
+  }
+  for (const bad of [
+    {utm_source:'agency_brief',utm_medium:'cpc',utm_campaign:'dayclear_setup'},
+    {utm_source:'yandex',utm_medium:'cpc',utm_campaign:'dayclear_search_20261203x'},
+    {utm_source:'yandex',utm_medium:'referral',utm_campaign:'dayclear_search_20261203'},
+  ]) assert.deepEqual(safeDayclearAttribution(bad),{});
+  const search={utm_source:'yandex',utm_medium:'cpc',utm_campaign:'dayclear_search_20261203'};
+  for (const bad of ['agency_abc','agency_12_private','direct_metrika_4x','private@example.invalid','agency_'+'1'.repeat(501)]) assert.deepEqual(safeDayclearAttribution({...search,utm_content:bad}),search);
+  assert.deepEqual(safeDayclearAttribution({...cases[0],utm_content:'agency_123'}),cases[0]);
+});
+test('a newly labelled unknown visit clears an older saved channel', () => {
+  const values=new Map(); const storage={setItem:(k,v)=>values.set(k,v),getItem:k=>values.get(k),removeItem:k=>values.delete(k)};
+  for (const search of ['?utm_source=other','?utm_medium=other','?yclid=123']) {
+    captureDayclearAttribution({search:'?'+new URLSearchParams(tags),storage,now:1});
+    assert.deepEqual(captureDayclearAttribution({search,storage,now:2}),{});
+    assert.deepEqual(captureDayclearAttribution({search:'',storage,now:3}),{});
+  }
+});

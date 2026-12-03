@@ -127,6 +127,7 @@
 .geo-pricing h2{font-size:clamp(48px,5vw,128px);line-height:1.05}
 .geo-price-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:subgrid;grid-row:1/span 2;column-gap:3vw;row-gap:0;align-items:start}
 .geo-price-summary{grid-column:1;grid-row:2}
+.geo-price-example a{color:var(--geo-gold);text-decoration:underline;text-underline-offset:3px}
 .geo-price-included{grid-column:2;grid-row:1/span 2}
 .geo-price-marker{width:fit-content}
 .geo-price{font-family:var(--font-oswald),sans-serif;font-size:clamp(48px,5vw,112px);font-weight:700;line-height:1.1;letter-spacing:-.04em;color:var(--geo-ink);margin-bottom:16px!important}

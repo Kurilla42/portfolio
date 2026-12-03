@@ -1,6 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { COUNTER_ID, goalId, sendGoal, backendAccepted, attributionForBackend, mountGeoAnalytics, formAttempt, formError } from '../src/lib/geo-analytics.mjs';
+import { COUNTER_ID, goalId, sendGoal, backendAccepted, attributionForBackend, mountGeoAnalytics, formAttempt, formError, formOpened } from '../src/lib/geo-analytics.mjs';
+
+test('form openings use one goal with only allowed context parameters', () => {
+  const calls = [];
+  const ym = (...args) => calls.push(args);
+  for (const [segment, product, placement] of [
+    ['business', 'full', 'header'], ['business', 'full', 'hero'],
+    ['business', 'full', 'packages'], ['agency', 'mini', 'mini'],
+  ]) {
+    assert.equal(formOpened(segment, product, placement, ym), true);
+    assert.deepEqual(calls.pop(), [COUNTER_ID, 'reachGoal', 'geo_form_open', { segment, product, placement }]);
+  }
+  assert.equal(formOpened('business', 'full', undefined, ym), false);
+  assert.equal(formOpened('contact@example.org', 'full', 'header', ym), false);
+  assert.equal(formOpened('business', 'contact@example.org', 'hero', ym), false);
+  assert.equal(formOpened('agency', 'mini', 'contact@example.org', ym), false);
+  assert.deepEqual(calls, []);
+});
 test('valid IDs, no personal parameters, calls do not block when unavailable', () => {
  const calls=[]; const ym=(...args)=>calls.push(args);
  assert.equal(goalId('business','full','hero_cta'),'geo_business_full_hero_cta');

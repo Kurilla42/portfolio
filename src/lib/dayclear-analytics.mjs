@@ -5,10 +5,19 @@ const receipts = new Set();
 const goals = new Set(['dayclear_sample_open', 'dayclear_telegram_click', 'dayclear_lead_accepted']);
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 
-// Only campaign labels used by the organic-video route; never contact/form values.
+// Only documented campaign labels; never contact/form values.
 export function safeDayclearAttribution(value) {
   const result = {};
-  if (!value || typeof value !== 'object' || !['youtube', 'instagram', 'tiktok'].includes(value.utm_source)) return result;
+  if (!value || typeof value !== 'object') return result;
+  if (value.utm_source === 'agency_brief' && value.utm_medium === 'referral' && value.utm_campaign === 'dayclear_setup') {
+    return {utm_source:value.utm_source, utm_medium:value.utm_medium, utm_campaign:value.utm_campaign};
+  }
+  if (value.utm_source === 'yandex' && value.utm_medium === 'cpc' && typeof value.utm_campaign === 'string' && /^dayclear_search_[0-9]{8}$/.test(value.utm_campaign)) {
+    const tags = {utm_source:value.utm_source, utm_medium:value.utm_medium, utm_campaign:value.utm_campaign};
+    if (typeof value.utm_content === 'string' && /^(agency|direct_metrika)_[0-9]{1,20}$/.test(value.utm_content)) tags.utm_content = value.utm_content;
+    return tags;
+  }
+  if (!['youtube', 'instagram', 'tiktok'].includes(value.utm_source)) return result;
   result.utm_source = value.utm_source;
   if (value.utm_medium === 'organic_social') result.utm_medium = value.utm_medium;
   if (typeof value.utm_campaign === 'string' && /^dayclear_[a-z0-9_-]{1,60}$/.test(value.utm_campaign)) result.utm_campaign = value.utm_campaign;
@@ -22,6 +31,10 @@ export function captureDayclearAttribution({ search = globalThis.location?.searc
   if (Object.keys(fresh).length) {
     try { storage?.setItem(STORAGE_KEY, JSON.stringify({ created: now, tags: fresh })); } catch {}
     return fresh;
+  }
+  if ([...params.keys()].some(key => key.toLowerCase().startsWith('utm_') || key.toLowerCase() === 'yclid')) {
+    try { storage?.removeItem(STORAGE_KEY); } catch {}
+    return {};
   }
   try {
     const saved = JSON.parse(storage?.getItem(STORAGE_KEY) || 'null');
