@@ -1,32 +1,8 @@
 import '@/components/geo/geo-landing.css';
 import type { Metadata } from 'next';
-import { Oswald, IBM_Plex_Mono, Inter } from 'next/font/google';
+import { GeoFonts } from '@/components/geo/GeoFonts';
 import { geoTitle, geoDescription } from '@/components/geo/GeoJsonLd';
 import { GeoRouteTracking } from '@/components/geo/GeoRouteTracking';
-
-// Anton и Space Mono из (en)-layout без кириллицы; в (ru)-layout их нет вовсе — для /geo подключаем
-// кириллические аналоги и подменяем ими CSS-переменные, на которые ссылаются
-// tailwind-классы font-headline / font-mono / font-sans.
-const oswald = Oswald({
-  subsets: ['cyrillic', 'latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-oswald',
-  display: 'swap',
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['cyrillic', 'latin'],
-  weight: ['400', '700'],
-  variable: '--font-plex-mono',
-  display: 'swap',
-});
-
-const interCyr = Inter({
-  subsets: ['cyrillic', 'latin'],
-  weight: ['400', '500', '700', '800', '900'],
-  variable: '--font-inter-cyr',
-  display: 'swap',
-});
 
 // www, как и в (ru)-layout: apex редиректит на www (307), canonical должен быть конечным.
 const siteUrl = 'https://www.kolesnikovdesign.pro';
@@ -85,7 +61,7 @@ export default function GeoLayout({ children }: { children: React.ReactNode }) {
       // font-sans здесь обязателен: в (ru)-root на <html> нет латинского Inter, и body получает голый
       // sans-serif. Класс на этой обёртке резолвит var(--font-inter) уже с подменой на кириллический
       // Inter, и всё, что внутри наследует шрифт «от body», получает тот же Inter, что и раньше.
-      className={`geo-fonts font-sans ${oswald.variable} ${plexMono.variable} ${interCyr.variable}`}
+      className="geo-fonts font-sans"
       style={
         {
           '--font-anton': 'var(--font-oswald)',
@@ -94,6 +70,7 @@ export default function GeoLayout({ children }: { children: React.ReactNode }) {
         } as React.CSSProperties
       }
     >
+      <GeoFonts />
       {/* Изображения GEO локальные. Счётчик загружается afterInteractive из SiteChrome. */}
       <link rel="dns-prefetch" href="https://mc.yandex.ru" />
       <GeoRouteTracking />

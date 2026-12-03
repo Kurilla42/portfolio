@@ -1,6 +1,7 @@
 export const COUNTER_ID = 109643428;
 const segments = new Set(['business', 'agency']);
 const products = new Set(['full', 'mini']);
+const formPlacements = new Set(['header', 'hero', 'packages', 'mini']);
 const eventNames = new Set(['hero_cta','pricing_view','sample_open','form_start','form_submit_attempt','form_error','lead_success','telegram_click','phone_click','email_click']);
 const receipts = new Set();
 
@@ -13,6 +14,10 @@ export function sendGoal(segment, product, event, ym = globalThis.window?.ym) {
   const id = goalId(segment, product, event);
   if (!id || typeof ym !== 'function') return false;
   try { ym(COUNTER_ID, 'reachGoal', id); return true; } catch { return false; }
+}
+export function formOpened(segment, product, placement, ym = globalThis.window?.ym) {
+  if (!segments.has(segment) || !products.has(product) || !formPlacements.has(placement) || typeof ym !== 'function') return false;
+  try { ym(COUNTER_ID, 'reachGoal', 'geo_form_open', { segment, product, placement }); return true; } catch { return false; }
 }
 // Invoke only after verified backend durable acceptance. The receipt never reaches YM.
 export function backendAccepted({ segment, product, receipt }, ym = globalThis.window?.ym) {
