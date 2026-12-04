@@ -7,7 +7,8 @@ const siteUrl = 'https://www.kolesnikovdesign.pro';
 // Даты фиксированные, а не new Date(): иначе lastModified менялся бы на каждой сборке/запросе,
 // поисковики перестают ему доверять и перестают использовать как сигнал для переобхода.
 // Для / и /adw — дата последнего коммита, трогавшего src/app/page.tsx и src/app/adw
-// (git log -1 --format=%cI), для /geo — дата этой правки метаданных.
+// (git log -1 --format=%cI). Для /geo (d24f014) и /dayclear (8f43c0e) —
+// время успешного production-развёртывания Vercel – portfolio из статуса коммита GitHub.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -24,13 +25,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/geo`,
-      lastModified: new Date('2026-09-13'),
+      lastModified: new Date('2026-12-03T21:21:02Z'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${siteUrl}/dayclear`,
-      lastModified: new Date('2026-11-16'),
+      lastModified: new Date('2026-12-04T00:48:51Z'),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
