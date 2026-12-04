@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { handleDayclearLead, validateDayclearLead, emailForDayclearLead, PRIVACY_VERSION, RETRY_WINDOW_MS } from '../src/lib/dayclear-mail.mjs';
+import { captureDayclearAttribution, safeDayclearAttribution } from '../src/lib/dayclear-analytics.mjs';
 const now = Date.now();
 const lead = (extra={}) => ({contact:'qa@example.invalid',website:'',name:'',task:'',consent:true,policy_version:PRIVACY_VERSION,attempt_started_at:now,...extra});
 const env={NODE_ENV:'production',RESEND_API_KEY:'test-only',GEO_FORM_ENABLED:'true',GEO_MAIL_FROM:'Test <test@example.invalid>'};
@@ -26,6 +27,35 @@ test('provider receipt and fixed recipient; retries retain key and payload',asyn
   const fetchImpl=async(url,options)=>{assert.equal(url,'https://api.resend.com/emails');const k=options.headers['Idempotency-Key']; assert.equal(k,`dayclear/${key}`); if(!deliveries.has(k)){deliveries.set(k,options.body);sends++;}else assert.equal(deliveries.get(k),options.body);return Response.json({id});};
   for(let i=0;i<2;i++){const response=await handleDayclearLead(request(lead({task:'Текущая отчетность'}),key),{env,now,fetchImpl});assert.deepEqual(await response.json(),{accepted:true,lead_id:id});}
   assert.equal(sends,1); const sent=JSON.parse([...deliveries.values()][0]);assert.deepEqual(sent.to,['sterlet.prod@gmail.com']);assert.match(sent.text,/Текущая отчетность/);assert.doesNotMatch(sent.text,/GEO|25 000/);
+});
+test('weekly report URL labels survive form submission and the mail handler strips extra fields', async () => {
+  const tags = {utm_source:'report_template',utm_medium:'referral',utm_campaign:'dayclear_weekly'};
+  const extras = {utm_content:'agency_123',utm_term:'PRIVATE_TERM',yclid:'PRIVATE_CLICK',contact:'PRIVATE_CONTACT'};
+  const url = new URL('https://www.kolesnikovdesign.pro/dayclear?utm_source=report_template&utm_medium=referral&utm_campaign=dayclear_weekly#contact');
+  for (const [key, value] of Object.entries(extras)) url.searchParams.set(key, value);
+  const captured = captureDayclearAttribution({search:url.search,storage:null});
+  assert.deepEqual(captured,tags);
+  const formAttribution = safeDayclearAttribution(captured);
+  for (const [attribution, expected] of [
+    [formAttribution,tags],
+    [{...formAttribution,...extras},tags],
+    [{...formAttribution,utm_campaign:'dayclear_setup',...extras},{}],
+    [{...formAttribution,utm_source:'agency_brief',...extras},{}],
+  ]) {
+    const id = randomUUID();
+    const messages = [];
+    const fetchImpl = async (_url, options) => {
+      messages.push(JSON.parse(options.body));
+      return Response.json({id});
+    };
+    const response = await handleDayclearLead(request(lead({attribution})),{env,now,fetchImpl});
+    assert.deepEqual(await response.json(),{accepted:true,lead_id:id});
+    assert.equal(messages.length,1);
+    const text = messages[0].text;
+    const labels = Object.fromEntries([...text.matchAll(/^(utm_\w+): (.+)$/gm)].map(([,key,value])=>[key,value]));
+    assert.deepEqual(labels,expected);
+    assert.doesNotMatch(text,/PRIVATE_|agency_123/);
+  }
 });
 test('pre-update pending request keeps the exact legacy provider payload when attribution is absent',async()=>{
   const key=randomUUID(),input=lead({task:'Старое ожидающее обращение'}), id=randomUUID();
