@@ -73,3 +73,25 @@ test('a newly labelled unknown visit clears an older saved channel', () => {
     assert.deepEqual(captureDayclearAttribution({search:'',storage,now:3}),{});
   }
 });
+
+test('weekly report attribution persists only for the exact referral labels', () => {
+  const tags = {utm_source:'report_template',utm_medium:'referral',utm_campaign:'dayclear_weekly'};
+  const values = new Map();
+  const storage = {setItem:(k,v)=>values.set(k,v),getItem:k=>values.get(k),removeItem:k=>values.delete(k)};
+  const search = '?' + new URLSearchParams(tags);
+  const invalidSearches = [
+    '?' + new URLSearchParams({...tags,utm_campaign:'dayclear_setup'}),
+    '?' + new URLSearchParams({...tags,utm_source:'agency_brief'}),
+    '?' + new URLSearchParams({...tags,utm_medium:'cpc'}),
+    '?utm_source=report_template&utm_medium=referral',
+    '?utm_source=agency_brief&' + search.slice(1),
+    '?utm_medium=cpc&' + search.slice(1),
+    '?utm_campaign=dayclear_setup&' + search.slice(1),
+  ];
+  for (const invalid of invalidSearches) {
+    assert.deepEqual(captureDayclearAttribution({search,storage,now:1}),tags);
+    assert.deepEqual(captureDayclearAttribution({search:'',storage,now:2}),tags);
+    assert.deepEqual(captureDayclearAttribution({search:invalid,storage,now:3}),{});
+    assert.deepEqual(captureDayclearAttribution({search:'',storage,now:4}),{});
+  }
+});

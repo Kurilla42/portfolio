@@ -9,7 +9,10 @@ const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-
 export function safeDayclearAttribution(value) {
   const result = {};
   if (!value || typeof value !== 'object') return result;
-  if (value.utm_source === 'agency_brief' && value.utm_medium === 'referral' && value.utm_campaign === 'dayclear_setup') {
+  if (value.utm_medium === 'referral' && (
+    (value.utm_source === 'agency_brief' && value.utm_campaign === 'dayclear_setup') ||
+    (value.utm_source === 'report_template' && value.utm_campaign === 'dayclear_weekly')
+  )) {
     return {utm_source:value.utm_source, utm_medium:value.utm_medium, utm_campaign:value.utm_campaign};
   }
   if (value.utm_source === 'yandex' && value.utm_medium === 'cpc' && typeof value.utm_campaign === 'string' && /^dayclear_search_[0-9]{8}$/.test(value.utm_campaign)) {
@@ -28,7 +31,9 @@ function safeStorage() { try { return globalThis.sessionStorage; } catch { retur
 export function captureDayclearAttribution({ search = globalThis.location?.search || '', storage = safeStorage(), now = Date.now() } = {}) {
   const params = new URLSearchParams(search);
   const fresh = safeDayclearAttribution(Object.fromEntries(params));
-  if (Object.keys(fresh).length) {
+  const keys = Object.keys(fresh);
+  const ambiguousTemplate = fresh.utm_source === 'report_template' && keys.some(key => params.getAll(key).length > 1);
+  if (keys.length && !ambiguousTemplate) {
     try { storage?.setItem(STORAGE_KEY, JSON.stringify({ created: now, tags: fresh })); } catch {}
     return fresh;
   }

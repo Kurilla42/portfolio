@@ -29,7 +29,15 @@ export function DayclearScreens() {
       <img src={src} alt={screen.alt} width={1280} height={1000} loading="lazy" decoding="async" />
       {(screen.file === 'report' || screen.file === 'issue') && <div className="dayclear-screen-detail"><span>На этом экране</span><strong>Почему цифры в рекламе и CRM отличаются?</strong><p>В рекламе считаем заявки на просмотр, в CRM — подтвержденные встречи и оплаты. Это разные этапы воронки. Показываем их отдельно, чтобы не складывать одно обращение несколько раз.</p></div>}
       {screen.file === 'approval' && <div className="dayclear-screen-detail"><span>На этом экране</span><strong>Согласовано · Елена</strong><p>Убрали планировку, которой уже нет в продаже. Остальные варианты согласованы.</p></div>}
-      <figcaption><span>Пример работы Dayclear. Данные проектов вымышлены.</span><a href={src} target="_blank" rel="noopener noreferrer">Открыть экран крупнее ↗</a></figcaption>
+      <figcaption>
+        <span>Пример работы Dayclear. Данные проектов вымышлены.</span>
+        <a href={src} target="_blank" rel="noopener noreferrer">Открыть экран крупнее ↗</a>
+        <div className="basis-full">
+          <a id="report-template" href="/dayclear/weekly-report-template.xlsx" download className="inline-flex min-h-11 items-center underline">
+            Скачать шаблон отчета по Директу (.xlsx)
+          </a>
+        </div>
+      </figcaption>
     </figure>
   </section>;
 }
